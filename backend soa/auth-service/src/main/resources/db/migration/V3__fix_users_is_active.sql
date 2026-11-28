@@ -1,0 +1,13 @@
+
+ALTER TABLE users
+ADD COLUMN IF NOT EXISTS is_active BOOLEAN;
+
+UPDATE users
+SET is_active = TRUE
+WHERE is_active IS NULL;
+
+ALTER TABLE users
+ALTER COLUMN is_active SET DEFAULT TRUE;
+
+ALTER TABLE users
+ALTER COLUMN is_active SET NOT NULL;

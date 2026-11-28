@@ -1,0 +1,486 @@
+/* ==========================================================================
+   Aegis Light Theme Form & Login Styles
+   ========================================================================== */
+
+/* Login Page Container */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 10% 20%, #F0F4FD 0%, #F4F7FC 90%);
+  padding: var(--spacing-md);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Geometric Light Blue Background Accents */
+.login-bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.login-bg-shape-1 {
+  width: 420px;
+  height: 420px;
+  background-color: rgba(37, 99, 235, 0.08);
+  top: -80px;
+  right: -80px;
+}
+
+.login-bg-shape-2 {
+  width: 380px;
+  height: 380px;
+  background-color: rgba(224, 242, 254, 0.6);
+  bottom: -60px;
+  left: -60px;
+}
+
+/* Login Card */
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 36px 32px;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  position: relative;
+  z-index: 10;
+  animation: cardFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.login-logo {
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  color: white;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.login-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background-color: var(--color-secondary-subtle);
+  border: 1px solid var(--color-light-blue);
+  color: var(--color-secondary);
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #2563EB;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+}
+
+.login-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.login-subtitle {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+  margin: 0;
+  max-width: 340px;
+}
+
+.login-alert {
+  margin-bottom: 0;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Form Groups & Inputs */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: #FFFFFF;
+  color: var(--color-text);
+  font-size: 14px;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--color-secondary);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-input.error {
+  border-color: #F87171;
+  background-color: #FFFDFD;
+}
+
+.form-input.error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 10px;
+  padding: 6px;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.password-toggle-btn:hover {
+  color: var(--color-primary);
+}
+
+.form-error-text {
+  font-size: 12px;
+  color: var(--color-error);
+  font-weight: 500;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 6px;
+  border-radius: var(--radius-sm);
+}
+
+.login-security-notice {
+  background-color: #FAFBFD;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.notice-icon {
+  color: var(--color-secondary);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.login-footer {
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  text-align: center;
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: var(--spacing-sm);
+}
+
+/* ==========================================================================
+   Sign Up Page Specific Styles
+   ========================================================================== */
+
+.signup-container {
+  padding: 40px 16px;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+.signup-card {
+  max-width: 680px;
+  margin: 20px auto;
+  padding: 36px 36px;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.signup-section-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-secondary);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.required-star {
+  color: #EF4444;
+  margin-left: 2px;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* Operational Role Selection Cards */
+.role-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.role-select-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: #FAFBFD;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.role-select-card:hover {
+  border-color: var(--color-secondary);
+  background-color: #F8FAFD;
+}
+
+.role-select-card.selected {
+  border-color: var(--color-secondary);
+  background-color: var(--color-secondary-subtle);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.role-radio {
+  margin-top: 3px;
+  accent-color: var(--color-secondary);
+  cursor: pointer;
+}
+
+.role-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.role-card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.role-icon {
+  color: var(--color-secondary);
+}
+
+.role-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.role-desc {
+  font-size: 11.5px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Role-specific optional fields container */
+.role-fields-box {
+  background-color: #FAFBFD;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: cardFadeIn 0.2s ease-out;
+}
+
+.role-fields-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.role-select-input {
+  cursor: pointer;
+  padding-left: 12px;
+}
+
+/* Password policy checklist in signup */
+.signup-password-policy {
+  padding: 8px 12px;
+  background-color: #FAFBFD;
+  border-radius: var(--radius-sm);
+}
+
+.signup-password-policy .policy-list {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.policy-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.policy-item.met {
+  color: #16A34A;
+  font-weight: 600;
+}
+
+/* Terms & Conditions Agreement Checkbox */
+.terms-agreement-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background-color: #FAFBFD;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.terms-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.terms-checkbox {
+  margin-top: 3px;
+  accent-color: var(--color-secondary);
+  cursor: pointer;
+}
+
+.terms-text {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+.terms-error {
+  margin-left: 24px;
+}
+
+/* Navigation link between Login and Sign Up */
+.signup-switch-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  padding: 8px 0 2px 0;
+}
+
+.signup-link {
+  color: var(--color-secondary);
+  font-weight: 600;
+  text-decoration: underline;
+  transition: color var(--transition-fast);
+}
+
+.signup-link:hover {
+  color: var(--color-secondary-hover);
+}
+
+@media (max-width: 640px) {
+  .signup-card {
+    padding: 24px 18px;
+  }
+
+  .role-selector-grid,
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .signup-password-policy .policy-list {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
