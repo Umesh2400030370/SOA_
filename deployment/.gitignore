@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+*.bak
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+.terraform/

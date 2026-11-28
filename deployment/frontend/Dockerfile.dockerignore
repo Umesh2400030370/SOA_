@@ -1,0 +1,14 @@
+**
+!frontend soa/
+!frontend soa/package.json
+!frontend soa/package-lock.json
+!frontend soa/src/
+!frontend soa/src/**
+!frontend soa/public/
+!frontend soa/public/**
+!frontend soa/index.html
+!frontend soa/vite.config.js
+!deployment/
+!deployment/frontend/
+!deployment/frontend/Caddyfile
+!deployment/frontend/Dockerfile

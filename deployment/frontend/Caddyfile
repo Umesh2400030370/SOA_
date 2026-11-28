@@ -1,0 +1,19 @@
+:80 {
+    encode gzip
+
+    @blocked path /actuator /actuator/* /eureka /eureka/*
+    handle @blocked {
+        respond "Not Found" 404
+    }
+
+    @api path /api /api/*
+    handle @api {
+        reverse_proxy api-gateway:8090
+    }
+
+    handle {
+        root * /srv
+        try_files {path} /index.html
+        file_server
+    }
+}
